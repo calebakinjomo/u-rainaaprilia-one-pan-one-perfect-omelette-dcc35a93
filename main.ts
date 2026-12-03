@@ -14,6 +14,16 @@ Serves 1, 20cm pan
 Variations: Smoky harissa — swap the mushrooms for 1 tsp harissa and crumbled feta. Garden green — add spinach and soft herbs, finish with lemon zest.
 Tips: Keep the heat low — high heat makes eggs rubbery. Don't overbeat; loose eggs stay fluffy. Pull it before it looks done — carryover heat finishes it on the plate.`;
 
+// Guard the 1–1000 char limit and required sections before writing.
+if (recipe.length < 1 || recipe.length > 1000) {
+  throw new Error(`Entry is ${recipe.length} chars; must be 1–1000.`);
+}
+for (const required of ["eggs", "Variations:", "Tips:"]) {
+  if (!recipe.includes(required)) {
+    throw new Error(`Entry is missing required element: ${required}`);
+  }
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", recipe, "utf8");
 console.log(`Wrote ${recipe.length} chars to /output/entry.txt`);
